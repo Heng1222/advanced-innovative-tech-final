@@ -197,13 +197,13 @@
   },
   "v2": {
    "topic_img2img_cross_template": {
-    "recall@5": 0.9257884972170687,
-    "precision@5": 0.8044526901669758,
+    "recall@5": 0.9202226345083488,
+    "precision@5": 0.8033395176252319,
     "n_queries": 539
    },
    "topic_img2img": {
-    "recall@5": 0.9294990723562152,
-    "precision@5": 0.8055658627087199,
+    "recall@5": 0.922077922077922,
+    "precision@5": 0.8014842300556586,
     "n_queries": 539
    },
    "template_img2img": {
@@ -212,49 +212,114 @@
     "n_queries": 623
    },
    "text2img_en": {
-    "instance_recall@1": 0.8009630818619583,
-    "instance_recall@5": 0.9293739967897271,
-    "instance_recall@10": 0.9502407704654896,
-    "topic_recall@5": 0.9888682745825603,
-    "topic_precision@5": 0.7461966604823748
+    "instance_recall@1": 0.7913322632423756,
+    "instance_recall@5": 0.9261637239165329,
+    "instance_recall@10": 0.9486356340288925,
+    "topic_recall@5": 0.987012987012987,
+    "topic_precision@5": 0.733951762523191
    },
    "text2img_zh": {
-    "instance_recall@1": 0.47351524879614765,
-    "instance_recall@5": 0.7110754414125201,
-    "instance_recall@10": 0.7817014446227929,
-    "topic_recall@5": 0.9257884972170687,
-    "topic_precision@5": 0.6608534322820037
+    "instance_recall@1": 0.4911717495987159,
+    "instance_recall@5": 0.7447833065810594,
+    "instance_recall@10": 0.8073836276083467,
+    "topic_recall@5": 0.935064935064935,
+    "topic_precision@5": 0.6749536178107607
    },
    "swap_image_B": {
     "alpha=0.5": {
-     "success@1": 0.7666666666666667,
-     "success@5": 0.9333333333333333,
+     "success@1": 0.7733333333333333,
+     "success@5": 0.94,
      "template_ok@1": 1.0,
-     "topic_ok@1": 0.7666666666666667,
+     "topic_ok@1": 0.7733333333333333,
      "n_pairs": 300
     },
     "best": {
-     "success@1": 0.77,
-     "success@5": 0.9366666666666666,
+     "success@1": 0.7733333333333333,
+     "success@5": 0.94,
      "template_ok@1": 1.0,
-     "topic_ok@1": 0.77,
+     "topic_ok@1": 0.7733333333333333,
      "n_pairs": 300,
-     "alpha": 0.7
+     "alpha": 0.5
     }
    },
    "swap_text_B": {
     "alpha=0.5": {
-     "success@1": 0.61,
-     "success@5": 0.9,
+     "success@1": 0.5966666666666667,
+     "success@5": 0.8966666666666666,
      "template_ok@1": 1.0,
-     "topic_ok@1": 0.61,
+     "topic_ok@1": 0.5966666666666667,
      "n_pairs": 300
     },
     "best": {
-     "success@1": 0.61,
-     "success@5": 0.9,
+     "success@1": 0.6033333333333334,
+     "success@5": 0.8833333333333333,
      "template_ok@1": 1.0,
-     "topic_ok@1": 0.61,
+     "topic_ok@1": 0.6033333333333334,
+     "n_pairs": 300,
+     "alpha": 0.7
+    }
+   }
+  },
+  "v1_image_only": {
+   "topic_img2img_cross_template": {
+    "recall@5": 0.8738404452690167,
+    "precision@5": 0.7161410018552876,
+    "n_queries": 539
+   },
+   "topic_img2img": {
+    "recall@5": 0.8701298701298701,
+    "precision@5": 0.7116883116883117,
+    "n_queries": 539
+   },
+   "template_img2img": {
+    "recall@5": 1.0,
+    "precision@5": 1.0,
+    "n_queries": 623
+   },
+   "text2img_en": {
+    "instance_recall@1": 0.7078651685393258,
+    "instance_recall@5": 0.8619582664526485,
+    "instance_recall@10": 0.8956661316211878,
+    "topic_recall@5": 0.987012987012987,
+    "topic_precision@5": 0.7487940630797774
+   },
+   "text2img_zh": {
+    "instance_recall@1": 0.24398073836276082,
+    "instance_recall@5": 0.45746388443017655,
+    "instance_recall@10": 0.5714285714285714,
+    "topic_recall@5": 0.8664192949907236,
+    "topic_precision@5": 0.5951762523191094
+   },
+   "swap_image_B": {
+    "alpha=0.5": {
+     "success@1": 0.66,
+     "success@5": 0.9066666666666666,
+     "template_ok@1": 0.9933333333333333,
+     "topic_ok@1": 0.6633333333333333,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.66,
+     "success@5": 0.9066666666666666,
+     "template_ok@1": 0.9933333333333333,
+     "topic_ok@1": 0.6633333333333333,
+     "n_pairs": 300,
+     "alpha": 0.5
+    }
+   },
+   "swap_text_B": {
+    "alpha=0.5": {
+     "success@1": 0.6133333333333333,
+     "success@5": 0.9033333333333333,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.6133333333333333,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.6133333333333333,
+     "success@5": 0.9033333333333333,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.6133333333333333,
      "n_pairs": 300,
      "alpha": 0.5
     }
@@ -274,9 +339,15 @@
   },
   "v2": {
    "template_from_z_template": 1.0,
-   "topic_from_z_topic": 0.8589981447124304,
-   "LEAK_template_from_z_topic": 0.6532905296950241,
-   "LEAK_topic_from_z_template": 0.2690166975881262
+   "topic_from_z_topic": 0.8571428571428571,
+   "LEAK_template_from_z_topic": 0.6163723916532905,
+   "LEAK_topic_from_z_template": 0.2634508348794063
+  },
+  "v1_image_only": {
+   "template_from_z_template": 1.0,
+   "topic_from_z_topic": 0.7717996289424861,
+   "LEAK_template_from_z_topic": 0.8009630818619583,
+   "LEAK_topic_from_z_template": 0.3525046382189239
   }
  },
  "meta": {

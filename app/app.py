@@ -13,12 +13,11 @@ import torch
 import yaml
 from PIL import Image
 
-from memeswap.config import DATA, IMAGES, RESULTS, ROOT, load_config
+from memeswap.config import DATA, IMAGES, RESULTS, ROOT
 from memeswap.data.dataset import eval_transform
 from memeswap.models.model import MemeSwap, Tokenizer, pick_device
 
 INDEX = DATA / "index"
-TOPICS = load_config("labeling.yaml")["topics"]
 TOP_K = 12
 
 info = json.loads((INDEX / "info.json").read_text())
@@ -36,7 +35,6 @@ model = MemeSwap.load(cfg, ck / "best").to(device).eval()
 tok = Tokenizer(cfg)
 tf = eval_transform(cfg["image_size"])
 D = cfg["embed_dim"]
-topic_sets = [set(t) for t in meta.topics]
 
 
 def img_path(i: int) -> str:
@@ -80,7 +78,7 @@ def vectors(sel, upload, use_lora: bool):
     return None, None
 
 
-def search(text, a_sel, a_up, b_sel, b_up, alpha, topic, system):
+def search(text, a_sel, a_up, b_sel, b_up, alpha, system):
     use_lora = system.startswith("LoRA")
     t_vec, _ = vectors(a_sel, a_up, use_lora)
     text = (text or "").strip()
@@ -101,21 +99,13 @@ def search(text, a_sel, a_up, b_sel, b_up, alpha, topic, system):
         q = q / (np.linalg.norm(q) + 1e-9)
         mat = raw_mat
     order = [int(i) for i in np.argsort(-(mat @ q.astype(np.float32))) if i not in (a_sel, b_sel)]
-    note = ""
-    if topic != "全部":
-        kept = [i for i in order if topic in topic_sets[i]]
-        if len(kept) >= TOP_K:
-            order = kept
-        else:  # not enough results inside the topic: fall back to everything
-            order = kept + [i for i in order if i not in set(kept)]
-            note = f"（「{topic}」的結果不足 {TOP_K} 張，已補上其他主題）"
     top = order[:TOP_K]
     mode = "置換：A 的模板 × B 的主題" if t_vec is not None and p_vec is not None else (
         "同模板的圖" if p_vec is None else "一句話 / 同主題找梗")
     if not use_lora:
         mode = "A 與 B 的向量直接平均（對照組，無法分開調模板與主題）" if t_vec is not None and p_vec is not None else (
             "與 A 最像的圖" if p_vec is None else "一句話 / 與 B 最像的圖")
-    return [(img_path(i), caption(i)) for i in top], f"{mode}｜{system} {note}", top
+    return [(img_path(i), caption(i)) for i in top], f"{mode}｜{system}", top
 
 
 def do_search(*args):
@@ -178,7 +168,6 @@ with gr.Blocks(title="meme-swap") as demo:
             text = gr.Textbox(label="一句話找梗（中英文皆可；有填就當作主題 B）",
                               placeholder="I didn't study for the exam", scale=4)
             system = gr.Radio(["LoRA（本專案）", "原始 SigLIP2"], value="LoRA（本專案）", label="模型", scale=2)
-        topic = gr.Radio(["全部"] + TOPICS, value="全部", label="主題篩選")
         with gr.Row():
             with gr.Column():
                 a_img = gr.Image(label="圖 A：提供模板（可上傳）", type="pil", height=220)
@@ -197,8 +186,8 @@ with gr.Blocks(title="meme-swap") as demo:
                 go = gr.Button("搜尋", variant="primary")
                 status = gr.Markdown()
         out = gr.Gallery(label="結果（點一張可設為 A 或 B）", columns=6, height=520, object_fit="contain")
-        inputs = [text, a_sel, a_img, b_sel, b_img, alpha, topic, system]
-        for trig in (go.click, text.submit, alpha.release, topic.change, system.change):
+        inputs = [text, a_sel, a_img, b_sel, b_img, alpha, system]
+        for trig in (go.click, text.submit, alpha.release, system.change):
             trig(do_search, inputs, [out, status, shown])
         system.change(toggle_alpha, system, alpha)
         out.select(pick, shown, cur)

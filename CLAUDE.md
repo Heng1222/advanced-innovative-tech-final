@@ -52,6 +52,7 @@
 - 模板清單沒有 Distracted Boyfriend、This is Fine（資料集沒有）。
 - 前端切到「原始 SigLIP2」時 α 滑桿停用：原始模型是純對照組，A 與 B 的向量固定各半平均，只有 LoRA 版能調模板／主題比重（2026-12-01 使用者決定，用來突顯訓練後的可操控性）。
 - `docs/screenshots/` 的前端截圖含梗圖縮圖，是「圖片不進 git」的例外（2026-12-01 使用者要求放進 README；GitHub repo 目前是私人的）。**repo 若要改公開，先移除這個資料夾。**
+- 前端拿掉「主題篩選」按鈕（2026-12-02 使用者決定）：用標籤過濾不需要解纏，不是本專案的貢獻；主題一律用句子或圖 B 透過 `z_topic` 指定。下方「模型與方法」「時程與評估」裡提到主題篩選／主題按鈕的段落已不適用。
 - 前端上傳圖片沒接 OCR（`app` 依賴群組沒裝）；上傳的圖只用像素。
 - HF repo：`maxbeettww/meme-swap-siglip2-lora`（公開）、`maxbeettww/meme-swap-index`（私人）、`maxbeettww/meme-swap-data`（私人，含 `memes.parquet` 與 `images.zip`）。成功／失敗案例圖含梗圖，放在 `data/figures/`，不進 git。
 

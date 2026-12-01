@@ -191,9 +191,9 @@ with gr.Blocks(title="meme-swap") as demo:
         b_img.upload(lambda: (None, "（上傳的圖）"), None, [b_sel, b_txt])
     with gr.Tab("成果報告"):
         gr.Markdown(report_md())
-        for f in sorted(RESULTS.glob("umap_*.png")) + sorted(RESULTS.glob("examples_*.png")):
+        for f in sorted(RESULTS.glob("umap_*.png")) + sorted((DATA / "figures").glob("examples_*.png")):
             gr.Image(str(f), label=f.stem, show_label=True)
     gr.Markdown("資料來源：ImgFlip575K（imgflip.com 使用者創作，版權屬原作者）。主題標籤由模型自動產生並經抽查。**僅供娛樂與學習。**")
 
 if __name__ == "__main__":
-    demo.launch(server_name="127.0.0.1", allowed_paths=[str(IMAGES), str(RESULTS)])
+    demo.launch(server_name="127.0.0.1", allowed_paths=[str(IMAGES), str(RESULTS), str(DATA / "figures")])

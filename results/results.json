@@ -129,12 +129,83 @@
      "alpha": 0.5
     }
    }
+  },
+  "v1": {
+   "topic_img2img_cross_template": {
+    "recall@5": 0.9239332096474954,
+    "precision@5": 0.8044526901669758,
+    "n_queries": 539
+   },
+   "topic_img2img": {
+    "recall@5": 0.9257884972170687,
+    "precision@5": 0.8059369202226345,
+    "n_queries": 539
+   },
+   "template_img2img": {
+    "recall@5": 1.0,
+    "precision@5": 1.0,
+    "n_queries": 623
+   },
+   "text2img_en": {
+    "instance_recall@1": 0.78330658105939,
+    "instance_recall@5": 0.9117174959871589,
+    "instance_recall@10": 0.9390048154093098,
+    "topic_recall@5": 0.9851576994434137,
+    "topic_precision@5": 0.7918367346938775
+   },
+   "text2img_zh": {
+    "instance_recall@1": 0.30337078651685395,
+    "instance_recall@5": 0.5377207062600321,
+    "instance_recall@10": 0.6548956661316212,
+    "topic_recall@5": 0.8385899814471243,
+    "topic_precision@5": 0.5970315398886827
+   },
+   "swap_image_B": {
+    "alpha=0.5": {
+     "success@1": 0.7566666666666667,
+     "success@5": 0.9366666666666666,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.7566666666666667,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.76,
+     "success@5": 0.95,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.76,
+     "n_pairs": 300,
+     "alpha": 0.7
+    }
+   },
+   "swap_text_B": {
+    "alpha=0.5": {
+     "success@1": 0.6866666666666666,
+     "success@5": 0.9233333333333333,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.6866666666666666,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.6866666666666666,
+     "success@5": 0.9233333333333333,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.6866666666666666,
+     "n_pairs": 300,
+     "alpha": 0.5
+    }
+   }
   }
  },
  "leakage_probes": {
   "raw_image": {
    "template_from_emb": 1.0,
    "topic_from_emb": 0.7922077922077922
+  },
+  "v1": {
+   "template_from_z_template": 1.0,
+   "topic_from_z_topic": 0.862708719851577,
+   "LEAK_template_from_z_topic": 0.6195826645264848,
+   "LEAK_topic_from_z_template": 0.2912801484230056
   }
  },
  "meta": {

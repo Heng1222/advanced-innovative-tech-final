@@ -324,6 +324,71 @@
      "alpha": 0.5
     }
    }
+  },
+  "v1b": {
+   "topic_img2img_cross_template": {
+    "recall@5": 0.9332096474953617,
+    "precision@5": 0.8003710575139147,
+    "n_queries": 539
+   },
+   "topic_img2img": {
+    "recall@5": 0.9313543599257885,
+    "precision@5": 0.7985157699443414,
+    "n_queries": 539
+   },
+   "template_img2img": {
+    "recall@5": 1.0,
+    "precision@5": 1.0,
+    "n_queries": 623
+   },
+   "text2img_en": {
+    "instance_recall@1": 0.8378812199036918,
+    "instance_recall@5": 0.9357945425361156,
+    "instance_recall@10": 0.9534510433386838,
+    "topic_recall@5": 0.987012987012987,
+    "topic_precision@5": 0.7814471243042672
+   },
+   "text2img_zh": {
+    "instance_recall@1": 0.3579454253611557,
+    "instance_recall@5": 0.6035313001605136,
+    "instance_recall@10": 0.7158908507223114,
+    "topic_recall@5": 0.8701298701298701,
+    "topic_precision@5": 0.6166975881261596
+   },
+   "swap_image_B": {
+    "alpha=0.5": {
+     "success@1": 0.7433333333333333,
+     "success@5": 0.9433333333333334,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.7433333333333333,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.7433333333333333,
+     "success@5": 0.9433333333333334,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.7433333333333333,
+     "n_pairs": 300,
+     "alpha": 0.5
+    }
+   },
+   "swap_text_B": {
+    "alpha=0.5": {
+     "success@1": 0.6533333333333333,
+     "success@5": 0.9266666666666666,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.6533333333333333,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.6533333333333333,
+     "success@5": 0.9266666666666666,
+     "template_ok@1": 1.0,
+     "topic_ok@1": 0.6533333333333333,
+     "n_pairs": 300,
+     "alpha": 0.5
+    }
+   }
   }
  },
  "leakage_probes": {
@@ -348,6 +413,12 @@
    "topic_from_z_topic": 0.7717996289424861,
    "LEAK_template_from_z_topic": 0.8009630818619583,
    "LEAK_topic_from_z_template": 0.3525046382189239
+  },
+  "v1b": {
+   "template_from_z_template": 1.0,
+   "topic_from_z_topic": 0.8589981447124304,
+   "LEAK_template_from_z_topic": 0.6179775280898876,
+   "LEAK_topic_from_z_template": 0.3098330241187384
   }
  },
  "meta": {

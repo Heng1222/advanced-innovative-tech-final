@@ -1,0 +1,44 @@
+# Data source: ImgFlip575K (https://github.com/schesa/ImgFlip575K_Dataset)
+# Metadata (template, caption boxes, views) comes from the dataset repo; images are fetched
+# from the i.imgflip.com links it provides (rate limited, robots.txt allows i.imgflip.com).
+dataset:
+  name: imgflip575k
+  repo: https://github.com/schesa/ImgFlip575K_Dataset.git
+  local_dir: data/raw/imgflip575k
+per_template: 130          # candidates per template before download / dedup
+per_topic_quota: 11        # keyword-guided quota per topic, to spread topics inside a template
+min_words: 4
+max_words: 45
+download:
+  requests_per_sec: 4
+  user_agent: "memeswap-course-project/0.1 (educational, rate-limited)"
+  timeout: 20
+templates:
+  - Drake-Hotline-Bling
+  - Two-Buttons
+  - Expanding-Brain
+  - Change-My-Mind
+  - Surprised-Pikachu
+  - Woman-Yelling-At-Cat
+  - Is-This-A-Pigeon
+  - Mocking-Spongebob
+  - Roll-Safe-Think-About-It
+  - Hide-the-Pain-Harold
+  - Success-Kid
+  - Bad-Luck-Brian
+  - First-World-Problems
+  - One-Does-Not-Simply
+  - Futurama-Fry
+  - That-Would-Be-Great
+  - Boardroom-Meeting-Suggestion
+  - Batman-Slapping-Robin
+  - Left-Exit-12-Off-Ramp
+  - Running-Away-Balloon
+  - Tuxedo-Winnie-The-Pooh
+  - Evil-Kermit
+  - Y-U-No
+  - Waiting-Skeleton
+  - The-Scroll-Of-Truth
+  - Disaster-Girl
+  - Ancient-Aliens
+  - Grumpy-Cat

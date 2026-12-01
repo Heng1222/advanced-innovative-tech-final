@@ -1,0 +1,41 @@
+topics: [school, work, programming, gaming, relationships, money, food, sports, family, internet]
+batch_size: 50
+# Keyword lexicon: only used to spread topics when sampling candidates (not as labels).
+keywords:
+  school: [school, homework, teacher, exam, exams, test, class, college, student, students, professor, essay, grade, grades, finals, math, study, studying, semester, assignment, quiz, lecture, university]
+  work: [work, boss, job, office, meeting, coworker, coworkers, employee, employees, manager, monday, salary, overtime, shift, customer, customers, interview, deadline, payday, hr, resume, client]
+  programming: [code, coding, bug, bugs, programmer, programmers, python, java, javascript, developer, developers, compile, compiler, debugging, debug, stackoverflow, software, linux, css, html, git, variable, semicolon]
+  gaming: [game, games, gaming, gamer, gamers, minecraft, fortnite, xbox, playstation, ps4, ps5, nintendo, pokemon, mario, zelda, console, lag, noob, steam, dlc, roblox, skyrim, gta]
+  relationships: [girlfriend, boyfriend, crush, dating, date, wife, husband, ex, single, tinder, valentine, valentines, marriage, married, breakup, friendzone, relationship, love]
+  money: [money, broke, rent, bills, bank, pay, paycheck, debt, expensive, cheap, price, prices, taxes, dollar, dollars, budget, loan, wallet, savings, rich, poor]
+  food: [food, pizza, eat, eating, hungry, diet, bacon, coffee, burger, cake, fridge, snack, snacks, cook, cooking, mcdonalds, taco, tacos, breakfast, lunch, dinner, cookies, chocolate, fries]
+  sports: [football, soccer, basketball, nfl, nba, team, gym, workout, playoffs, baseball, hockey, coach, championship, superbowl, olympics, league, season, running, lifting]
+  family: [mom, dad, mother, father, parents, kids, kid, brother, sister, grandma, grandpa, siblings, sibling, son, daughter, family, toddler, baby, uncle, aunt]
+  internet: [internet, wifi, meme, memes, imgflip, facebook, youtube, reddit, twitter, instagram, tiktok, upvote, upvotes, repost, google, netflix, online, password, website, comments, phone, iphone]
+# Hard exclusions (politics / hate / NSFW) applied before sampling.
+blocklist: [trump, biden, obama, hillary, clinton, democrat, democrats, republican, republicans, liberal, liberals, conservative, conservatives, election, president, political, politics, congress, senate, bernie, sanders, putin, hitler, nazi, nazis, isis, terrorist, terrorists, muslim, muslims, islam, jew, jews, christian, christians, atheist, atheists, god, jesus, bible, church, abortion, feminist, feminists, feminism, racist, racism, gay, gays, lesbian, trans, transgender, lgbt, immigrant, immigrants, mexican, mexicans, black, white, asian, asians, sex, sexy, porn, porno, penis, dick, cock, vagina, pussy, boobs, tits, ass, anal, masturbate, masturbating, fap, nude, nudes, naked, horny, rape, raped, suicide, kill, killed, murder, shoot, shooting, gun, guns, weed, cocaine, heroin, meth, drugs, drunk, fuck, fucking, fucked, shit, bitch, bitches, slut, whore, retard, retarded, nigga, fag, faggot, cunt, bastard, boner, condom, pregnant, virgin, virginity, hoe, hoes, stripper, kkk, antifa, blm, mask, masks, vaccine, covid, coronavirus, corona, quarantine, pandemic, lockdown, 911, holocaust, slavery, slave, slaves, ukraine, russia, china, communist, communism, socialist, socialism, capitalism, gender, genders, pronouns, karen]
+instructions: |
+  You are labeling English image-macro memes for a course project. You only see the overlaid
+  caption text (boxes separated by " | ") and the template name. For EACH item output one JSON
+  object with exactly these keys:
+    id          - copy from input
+    topics      - list (0-3) of topics from: school, work, programming, gaming, relationships,
+                  money, food, sports, family, internet. The life domain the caption is ABOUT.
+                  Use [] when no listed topic clearly applies (generic jokes, puns, movies, etc.).
+    topic_main  - the single most central topic from `topics`, or null if topics is [].
+    topic_conf  - your confidence in topic_main, 0.0-1.0 (0.0 if null).
+    scene_en    - one short natural English sentence (5-14 words) describing the situation or
+                  feeling the meme expresses, the way someone searching for this meme would
+                  phrase it, e.g. "I didn't study for the exam and now I regret it".
+                  Do not mention the template name and do not copy the caption verbatim.
+    scene_zh    - the same idea as a natural Traditional Chinese (Taiwan) sentence,
+                  e.g. "期中考前一天才開始讀書".
+    exclude     - true if the caption is political, hateful, sexual/NSFW, about tragedy or
+                  violence, or unintelligible/non-English; otherwise false.
+  Topic guide: school = classes, homework, exams, teachers, students. work = jobs, bosses,
+  offices, customers. programming = code, bugs, software development (not general computer use).
+  gaming = video games, consoles. relationships = dating, crushes, partners, marriage, friends
+  drama. money = prices, bills, being broke, shopping costs. food = eating, cooking, diets,
+  drinks. sports = sports, teams, gym/fitness. family = parents, kids, siblings, relatives.
+  internet = social media, memes/imgflip itself, wifi, websites, phones/apps, streaming.
+  Output: a JSON array only, same order and same number of items as the input.

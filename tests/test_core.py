@@ -18,11 +18,10 @@ def test_supcon_prefers_clustered_embeddings():
 def test_info_nce_and_orthogonality():
     a = F.normalize(torch.randn(8, 16), dim=-1)
     assert info_nce(a, a) < info_nce(a, a.roll(1, 0))
-    x = torch.zeros(4, 4)
-    x[:, :2] = torch.randn(4, 2)
-    y = torch.zeros(4, 4)
-    y[:, 2:] = torch.randn(4, 2)
+    x = torch.tensor([[1.0], [-1], [1], [-1]])
+    y = torch.tensor([[1.0], [1], [-1], [-1]])  # uncorrelated with x across the batch
     assert orthogonality(x, y).item() < 1e-6
+    assert orthogonality(x, x).item() > 1.0
 
 
 def test_pk_sampler_spreads_topics():

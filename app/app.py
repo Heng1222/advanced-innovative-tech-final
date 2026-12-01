@@ -93,6 +93,9 @@ def search(text, a_sel, a_up, b_sel, b_up, alpha, topic, system):
                             (1 - a) * (p_vec if p_vec is not None else np.zeros(D))])
         mat = lora_mat
     else:
+        # Control group: one entangled space, so there is nothing to steer. A and B are simply
+        # averaged with equal weight; the alpha slider is ignored (and disabled in the UI).
+        alpha = 0.5
         parts = [(alpha if p_vec is not None else 1.0, t_vec), (1 - alpha if t_vec is not None else 1.0, p_vec)]
         q = sum(w * v for w, v in parts if v is not None)
         q = q / (np.linalg.norm(q) + 1e-9)
@@ -109,6 +112,9 @@ def search(text, a_sel, a_up, b_sel, b_up, alpha, topic, system):
     top = order[:TOP_K]
     mode = "置換：A 的模板 × B 的主題" if t_vec is not None and p_vec is not None else (
         "同模板的圖" if p_vec is None else "一句話 / 同主題找梗")
+    if not use_lora:
+        mode = "A 與 B 的向量直接平均（對照組，無法分開調模板與主題）" if t_vec is not None and p_vec is not None else (
+            "與 A 最像的圖" if p_vec is None else "一句話 / 與 B 最像的圖")
     return [(img_path(i), caption(i)) for i in top], f"{mode}｜{system} {note}", top
 
 
@@ -119,6 +125,16 @@ def do_search(*args):
 
 def pick(evt: gr.SelectData, shown):
     return shown[evt.index] if shown and evt.index < len(shown) else None
+
+
+ALPHA_LABEL = "α：← 重主題 ｜ 重模板 →"
+
+
+def toggle_alpha(system):
+    """Only the LoRA model has separate template / topic subspaces to steer between."""
+    if system.startswith("LoRA"):
+        return gr.update(interactive=True, label=ALPHA_LABEL)
+    return gr.update(interactive=False, label="α（原始 SigLIP2 是對照組，不能調模板／主題比重）")
 
 
 def set_slot(sel):
@@ -177,13 +193,14 @@ with gr.Blocks(title="meme-swap") as demo:
                     b_set = gr.Button("用選取的結果當 B")
                     b_clr = gr.Button("清除 B")
             with gr.Column():
-                alpha = gr.Slider(0, 1, value=0.5, step=0.05, label="α：← 重主題 ｜ 重模板 →")
+                alpha = gr.Slider(0, 1, value=0.5, step=0.05, label=ALPHA_LABEL)
                 go = gr.Button("搜尋", variant="primary")
                 status = gr.Markdown()
         out = gr.Gallery(label="結果（點一張可設為 A 或 B）", columns=6, height=520, object_fit="contain")
         inputs = [text, a_sel, a_img, b_sel, b_img, alpha, topic, system]
         for trig in (go.click, text.submit, alpha.release, topic.change, system.change):
             trig(do_search, inputs, [out, status, shown])
+        system.change(toggle_alpha, system, alpha)
         out.select(pick, shown, cur)
         a_set.click(set_slot, cur, [a_sel, a_img, a_txt])
         b_set.click(set_slot, cur, [b_sel, b_img, b_txt])

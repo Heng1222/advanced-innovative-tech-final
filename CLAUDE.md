@@ -50,6 +50,7 @@
 - 前端檢索用 numpy 精確內積，不用 FAISS：這台 Mac 上 faiss-cpu 與 PyTorch 各帶一份 libomp，同一個 process 載入就會崩潰。`memeswap.index` 仍會輸出 `.faiss` 檔，結果與 numpy 相同。
 - `h_img`、`h_txt` 先各自 L2 正規化再相加（`h = h_img + β·h_txt`），β 才有意義；訓練後 β ≈ 0.66。
 - 模板清單沒有 Distracted Boyfriend、This is Fine（資料集沒有）。
+- 前端切到「原始 SigLIP2」時 α 滑桿停用：原始模型是純對照組，A 與 B 的向量固定各半平均，只有 LoRA 版能調模板／主題比重（2026-12-01 使用者決定，用來突顯訓練後的可操控性）。
 - 前端上傳圖片沒接 OCR（`app` 依賴群組沒裝）；上傳的圖只用像素。
 - HF repo：`maxbeettww/meme-swap-siglip2-lora`（公開）、`maxbeettww/meme-swap-index`（私人）、`maxbeettww/meme-swap-data`（私人，含 `memes.parquet` 與 `images.zip`）。成功／失敗案例圖含梗圖，放在 `data/figures/`，不進 git。
 

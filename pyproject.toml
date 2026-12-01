@@ -37,7 +37,7 @@ build-backend = "hatchling.build"
 packages = ["src/memeswap"]
 
 [tool.ruff]
-line-length = 120
+line-length = 150
 src = ["src"]
 
 [tool.pytest.ini_options]

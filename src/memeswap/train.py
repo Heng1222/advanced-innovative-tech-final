@@ -60,8 +60,12 @@ def validate(model, tok, df_val, device, cfg) -> dict:
         "text_instance_recall@5": txt["instance_recall@5"],
         "text_topic_precision@5": txt["topic_precision@5"],
     }
-    out["score"] = (out["topic_precision@5_xt"] + out["text_instance_recall@5"]
-                    + out["text_topic_precision@5"]) / 3
+    parts = [out["topic_precision@5_xt"], out["text_instance_recall@5"], out["text_topic_precision@5"]]
+    if "zh" in cfg["scene_langs"]:  # v2: Chinese queries count toward model selection
+        q_zh = embed_queries(model, tok, df_val.scene_zh.tolist(), device)
+        out["text_instance_recall@5_zh"] = M.text_retrieval(q_zh, e["topic"], y_p)["instance_recall@5"]
+        parts.append(out["text_instance_recall@5_zh"])
+    out["score"] = sum(parts) / len(parts)
     return out
 
 

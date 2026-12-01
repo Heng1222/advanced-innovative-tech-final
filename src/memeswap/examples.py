@@ -42,7 +42,7 @@ def swap_figure(df, raw, z, pairs, y_t, y_p, out, n=6, k=3):
             for j, i in enumerate(np.argsort(-sim)[:k]):
                 ok = y_t[i] == y_t[a] and y_p[i] == y_p[b]
                 show(axes[r, 2 + c * k + j], df, i,
-                     f"{name} #{j + 1}: {df.topic_main.iloc[i] or '-'}", "green" if ok else "red")
+                     f"{name} #{j + 1}: {df.topic_main.iloc[i] if isinstance(df.topic_main.iloc[i], str) else '-'}", "green" if ok else "red")
     fig.suptitle("Swap: template of A x topic of B (green = right template AND right topic)", fontsize=12)
     fig.tight_layout()
     fig.savefig(out, dpi=110)

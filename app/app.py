@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import json
 
-import faiss
 import gradio as gr
 import numpy as np
 import pandas as pd
@@ -24,9 +23,12 @@ TOP_K = 12
 
 info = json.loads((INDEX / "info.json").read_text())
 meta = pd.read_parquet(INDEX / "meta.parquet")
-raw_ix = faiss.read_index(str(INDEX / "raw.faiss"))
-lora_ix = faiss.read_index(str(INDEX / "lora.faiss"))
 raw_emb, lora_emb = np.load(INDEX / "raw.npz"), np.load(INDEX / "lora.npz")
+# Exact inner-product search in numpy over the same vectors as the FAISS IndexFlatIP files
+# (raw.faiss / lora.faiss). On macOS faiss-cpu and PyTorch each bundle libomp and crash when
+# loaded in one process, and at ~3k vectors a matrix product is instant.
+raw_mat = np.ascontiguousarray(raw_emb["img"], dtype=np.float32)
+lora_mat = np.concatenate([lora_emb["template"], lora_emb["topic"]], axis=1).astype(np.float32)
 ck = ROOT / "checkpoints" / info["run"]
 cfg = yaml.safe_load((ck / "config.yaml").read_text())
 device = pick_device()
@@ -42,7 +44,8 @@ def img_path(i: int) -> str:
 
 
 def caption(i: int) -> str:
-    return f"{meta.template_name[i]} · {meta.topic_main[i] or '—'}"
+    t = meta.topic_main[i]
+    return f"{meta.template_name[i]} · {t if isinstance(t, str) else '—'}"
 
 
 @torch.no_grad()
@@ -88,14 +91,13 @@ def search(text, a_sel, a_up, b_sel, b_up, alpha, topic, system):
         a = 1.0 if p_vec is None else 0.0 if t_vec is None else alpha
         q = np.concatenate([a * (t_vec if t_vec is not None else np.zeros(D)),
                             (1 - a) * (p_vec if p_vec is not None else np.zeros(D))])
-        ix = lora_ix
+        mat = lora_mat
     else:
         parts = [(alpha if p_vec is not None else 1.0, t_vec), (1 - alpha if t_vec is not None else 1.0, p_vec)]
         q = sum(w * v for w, v in parts if v is not None)
         q = q / (np.linalg.norm(q) + 1e-9)
-        ix = raw_ix
-    _, order = ix.search(np.ascontiguousarray(q[None], dtype=np.float32), len(meta))
-    order = [int(i) for i in order[0] if i not in (a_sel, b_sel)]
+        mat = raw_mat
+    order = [int(i) for i in np.argsort(-(mat @ q.astype(np.float32))) if i not in (a_sel, b_sel)]
     note = ""
     if topic != "全部":
         kept = [i for i in order if topic in topic_sets[i]]

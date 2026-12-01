@@ -14,3 +14,9 @@ venv/
 .env
 .env.*
 .claude/settings.local.json
+
+# Project data (images are copyrighted; keep out of git)
+data/
+*.faiss
+checkpoints/
+wandb/

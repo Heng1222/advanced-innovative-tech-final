@@ -88,9 +88,43 @@ A 的向量裡同時帶著 A 的模板和 A 的主題，拿不掉其中一個，
 置換成功率 = 第一名的模板是 A 的、主題是 B 的（300 組）。「跨模板」= 檢索時排除與查詢同模板的圖。
 模型在 Hugging Face：[maxbeettww/meme-swap-siglip2-lora](https://huggingface.co/maxbeettww/meme-swap-siglip2-lora)。
 
-原始 SigLIP2 只按模板分群（左）；`z_template` 與 `z_topic` 各自按模板、主題分群（中、右）：
+### UMAP
 
-![UMAP](results/umap_v1.png)
+把 test 的 623 張圖投影到 2D。每張圖三欄，分別是原始 SigLIP2 的影像向量、訓練後的 `z_template`、訓練後的 `z_topic`；上排依模板上色，下排依主題上色（灰色是沒有主題的圖）。
+
+**v1（英文）**
+
+![UMAP v1](results/umap_v1.png)
+
+**v2（加中文情境句對齊）**
+
+![UMAP v2](results/umap_v2.png)
+
+怎麼讀：
+
+- **左欄（原始模型）**：每個模板縮成一小團，但同一團裡各種主題的顏色全混在一起——原始模型幾乎只看「哪張底圖」。
+- **中欄（`z_template`）**：一樣按模板分群，主題混在一起。這個空間只負責模板。
+- **右欄（`z_topic`）**：分成 10 個主題群（下排），而每一群裡各種模板的顏色混在一起（上排）。這個空間只負責主題。
+
+所以置換才做得到：模板從中欄的空間拿，主題從右欄的空間拿。
+
+## 系統畫面
+
+本機 Gradio 前端（`uv run python app/app.py`）的實際截圖，模型為 v2。
+
+**一句話找梗**：輸入 `I didn't study for the exam`。
+
+![一句話找梗](docs/screenshots/1_text_search.png)
+
+**置換（LoRA）**：圖 A 是一張講學校的 Surprised Pikachu，文字輸入 `one more game before bed`。結果是同一個模板、但講打電動的梗圖。
+
+![置換 LoRA](docs/screenshots/2_swap_lora.png)
+
+**同樣的輸入切到原始 SigLIP2（對照組）**：模板還是 Surprised Pikachu，但主題全停在 school；α 滑桿停用，因為原始模型沒有分開的模板／主題空間可以調。
+
+![置換 原始模型](docs/screenshots/3_swap_raw.png)
+
+截圖裡的梗圖版權屬原作者，僅在這個私人 repo 內作為說明用；repo 若改為公開，請先移除 `docs/screenshots/`。
 
 ## 重現
 

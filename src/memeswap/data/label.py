@@ -18,7 +18,8 @@ LDIR = DATA / "labeling"
 
 def prepare() -> None:
     cfg = load_config("labeling.yaml")
-    df = pd.read_parquet(DATA / "clean.parquet").sample(frac=1.0, random_state=0)
+    # text-only, so batches can be prepared before the image download finishes
+    df = pd.read_parquet(DATA / "candidates.parquet").sample(frac=1.0, random_state=0)
     (LDIR / "batches").mkdir(parents=True, exist_ok=True)
     (LDIR / "labels").mkdir(parents=True, exist_ok=True)
     (LDIR / "INSTRUCTIONS.md").write_text(cfg["instructions"], encoding="utf-8")

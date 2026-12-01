@@ -20,3 +20,4 @@ venv/
 *.faiss
 checkpoints/
 wandb/
+.ruff_cache/

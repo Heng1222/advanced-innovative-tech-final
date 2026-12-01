@@ -20,8 +20,10 @@ def agreement() -> dict:
         if mid not in lab.index:
             continue
         theirs, topics = lab.topic_main[mid], list(lab.topics[mid])
+        theirs = None if pd.isna(theirs) else theirs
         n += 1
-        strict += (mine or None) == (theirs or None)
+        strict += mine == theirs
+        # lenient: my topic is among their (multi-label) topics / both find the topic unclear
         lenient += (mine in topics) if mine else (theirs is None or lab.topic_conf[mid] < 0.6)
     return dict(n=n, strict_agreement=strict / n, lenient_agreement=lenient / n)
 

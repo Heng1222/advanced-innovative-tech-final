@@ -1,0 +1,151 @@
+{
+ "systems": {
+  "raw_image": {
+   "topic_img2img_cross_template": {
+    "recall@5": 0.8589981447124304,
+    "precision@5": 0.44341372912801486,
+    "n_queries": 539
+   },
+   "topic_img2img": {
+    "recall@5": 0.575139146567718,
+    "precision@5": 0.17439703153988867,
+    "n_queries": 539
+   },
+   "template_img2img": {
+    "recall@5": 0.9983948635634029,
+    "precision@5": 0.9810593900481541,
+    "n_queries": 623
+   },
+   "text2img_en": {
+    "instance_recall@1": 0.7913322632423756,
+    "instance_recall@5": 0.8972712680577849,
+    "instance_recall@10": 0.9229534510433387,
+    "topic_recall@5": 0.9944341372912802,
+    "topic_precision@5": 0.6408163265306123
+   },
+   "text2img_zh": {
+    "instance_recall@1": 0.391653290529695,
+    "instance_recall@5": 0.5762439807383628,
+    "instance_recall@10": 0.637239165329053,
+    "topic_recall@5": 0.9183673469387755,
+    "topic_precision@5": 0.5191094619666048
+   },
+   "swap_image_B": {
+    "alpha=0.5": {
+     "success@1": 0.10666666666666667,
+     "success@5": 0.31333333333333335,
+     "template_ok@1": 0.46,
+     "topic_ok@1": 0.22333333333333333,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.12666666666666668,
+     "success@5": 0.45666666666666667,
+     "template_ok@1": 0.9666666666666667,
+     "topic_ok@1": 0.13,
+     "n_pairs": 300,
+     "alpha": 0.7
+    }
+   },
+   "swap_text_B": {
+    "alpha=0.5": {
+     "success@1": 0.19666666666666666,
+     "success@5": 0.57,
+     "template_ok@1": 0.98,
+     "topic_ok@1": 0.19666666666666666,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.27,
+     "success@5": 0.6266666666666667,
+     "template_ok@1": 0.83,
+     "topic_ok@1": 0.36666666666666664,
+     "n_pairs": 300,
+     "alpha": 0.3
+    }
+   }
+  },
+  "raw_image_plus_text": {
+   "topic_img2img_cross_template": {
+    "recall@5": 0.8849721706864564,
+    "precision@5": 0.5554730983302412,
+    "n_queries": 539
+   },
+   "topic_img2img": {
+    "recall@5": 0.8051948051948052,
+    "precision@5": 0.4077922077922078,
+    "n_queries": 539
+   },
+   "template_img2img": {
+    "recall@5": 0.942215088282504,
+    "precision@5": 0.614446227929374,
+    "n_queries": 623
+   },
+   "text2img_en": {
+    "instance_recall@1": 0.7720706260032103,
+    "instance_recall@5": 0.8683788121990369,
+    "instance_recall@10": 0.9004815409309791,
+    "topic_recall@5": 0.9888682745825603,
+    "topic_precision@5": 0.6860853432282004
+   },
+   "text2img_zh": {
+    "instance_recall@1": 0.3467094703049759,
+    "instance_recall@5": 0.49759229534510435,
+    "instance_recall@10": 0.5617977528089888,
+    "topic_recall@5": 0.8979591836734694,
+    "topic_precision@5": 0.4816326530612245
+   },
+   "swap_image_B": {
+    "alpha=0.5": {
+     "success@1": 0.08333333333333333,
+     "success@5": 0.23666666666666666,
+     "template_ok@1": 0.33666666666666667,
+     "topic_ok@1": 0.29333333333333333,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.08666666666666667,
+     "success@5": 0.2633333333333333,
+     "template_ok@1": 0.64,
+     "topic_ok@1": 0.14666666666666667,
+     "n_pairs": 300,
+     "alpha": 0.7
+    }
+   },
+   "swap_text_B": {
+    "alpha=0.5": {
+     "success@1": 0.13333333333333333,
+     "success@5": 0.31666666666666665,
+     "template_ok@1": 0.6066666666666667,
+     "topic_ok@1": 0.26,
+     "n_pairs": 300
+    },
+    "best": {
+     "success@1": 0.13333333333333333,
+     "success@5": 0.31666666666666665,
+     "template_ok@1": 0.6066666666666667,
+     "topic_ok@1": 0.26,
+     "n_pairs": 300,
+     "alpha": 0.5
+    }
+   }
+  }
+ },
+ "leakage_probes": {
+  "raw_image": {
+   "template_from_emb": 1.0,
+   "topic_from_emb": 0.7922077922077922
+  }
+ },
+ "meta": {
+  "n_total": 3143,
+  "n_test": 623,
+  "n_templates": 28,
+  "n_test_with_topic": 539,
+  "swap_pairs": 300,
+  "chance": {
+   "template_probe": 0.03571428571428571,
+   "topic_probe_majority": 0.20222634508348794
+  }
+ }
+}

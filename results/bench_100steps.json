@@ -1,0 +1,7 @@
+{
+ "steps": 100,
+ "best_val_score": 0.8076472476328037,
+ "sec_per_step_median": 1.8159555196762085,
+ "train_minutes": 3.0048951148986816,
+ "mps_gb_peak_driver": 19.857866752
+}
